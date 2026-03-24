@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# macOS
+.DS_Store
+
+# Model checkpoints and outputs
+checkpoints/
+outputs/
+
+# Datasets (large data files)
+datasets/
