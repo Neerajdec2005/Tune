@@ -2,11 +2,10 @@
 
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-red.svg)](https://pytorch.org/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Tune is a text-to-speech system that implements the **Scrub-Predict-Rebuild (SPR)** architecture with emotion control. The system uses flow matching for mel-spectrogram generation and HiFi-GAN for high-quality waveform synthesis.
 
-## 🎯 Key Features
+##  Key Features
 
 - **Emotion Control**: Generate speech with controllable emotions (neutral, happy, sad, angry, fearful)
 - **Speaker Adaptation**: Transfer speaking styles between speakers
@@ -15,7 +14,7 @@ Tune is a text-to-speech system that implements the **Scrub-Predict-Rebuild (SPR
 - **Vector Quantization**: Content disentanglement using VQ-VAE
 - **Multi-Dataset Training**: Supports IndicTTS + RAVDESS for robust performance
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Architecture Overview](#architecture-overview)
 - [Mathematical Foundations](#mathematical-foundations)
@@ -31,7 +30,7 @@ Tune is a text-to-speech system that implements the **Scrub-Predict-Rebuild (SPR
 - [Contributing](#contributing)
 - [License](#license)
 
-## 🏗️ Architecture Overview
+##  Architecture Overview
 
 Tune implements a **Scrub-Predict-Rebuild** pipeline:
 
@@ -51,7 +50,7 @@ Text → Content Encoder → VQ → Prosody Predictor → Flow Decoder → Vocod
 4. **Flow Matching Decoder**: Conditional flow matching for mel-spectrogram generation
 5. **HiFi-GAN Vocoder**: Neural vocoder for waveform synthesis
 
-## 🔢 Mathematical Foundations
+##  Mathematical Foundations
 
 ### Flow Matching
 
@@ -106,7 +105,7 @@ The complete training objective combines all components:
 \mathcal{L}_{total} = \lambda_{vq} \mathcal{L}_{vq} + \lambda_{f0} \mathcal{L}_{f0} + \lambda_{energy} \mathcal{L}_{energy} + \lambda_{cfm} \mathcal{L}_{cfm}
 ```
 
-## 🧩 Model Components
+##  Model Components
 
 ### Content Encoder
 
@@ -177,7 +176,7 @@ The complete training objective combines all components:
 **Input**: Mel-spectrogram (80 bins)
 **Output**: Raw waveform
 
-## 🎛️ Configuration
+##  Configuration
 
 ### Audio Configuration
 
@@ -292,7 +291,7 @@ class TrainingConfig:
     log_every: int = 20
 ```
 
-## 📊 Datasets
+##  Datasets
 
 ### Supported Datasets
 
@@ -323,7 +322,7 @@ train_ds = CombinedDataset(
 )
 ```
 
-## 🚀 Installation
+##  Installation
 
 ### Requirements
 
@@ -359,7 +358,7 @@ scipy>=1.11.0
 matplotlib>=3.7.0
 ```
 
-## 💻 Usage
+##  Usage
 
 ### Training
 
@@ -407,7 +406,7 @@ with torch.no_grad():
 python demo.py --checkpoint checkpoints/spr_best.pt --input audio.wav --output output.wav
 ```
 
-## 📖 API Reference
+##  API Reference
 
 ### ScrubPredictRebuild
 
@@ -441,7 +440,7 @@ Generate mel-spectrogram for inference.
 - **`TrainingConfig`**: Training hyperparameters
 - **`Config`**: Combined configuration
 
-## 🎯 Performance
+##  Performance
 
 ### Quality Metrics
 
@@ -463,7 +462,7 @@ Generate mel-spectrogram for inference.
 - **Vocoder**: ~15M parameters
 - **Total**: ~65M parameters
 
-## 🔧 Advanced Usage
+##  Advanced Usage
 
 ### Custom Emotions
 
@@ -489,7 +488,7 @@ Use the cross-utterance ratio to improve speaker disentanglement:
 cfg.training.cross_utt_ratio = 0.75  # 75% samples use different speaker reference
 ```
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please:
 
@@ -512,11 +511,8 @@ black .
 isort .
 ```
 
-## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - **HuBERT**: Facebook AI Research
 - **HiFi-GAN**: Jungil Kong et al.
@@ -524,7 +520,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **RAVDESS**: Ryerson University
 - **IndicTTS**: IIT Guwahati
 
-## 📚 References
+## References
 
 1. [HuBERT: Self-Supervised Speech Representation Learning](https://arxiv.org/abs/2106.07447)
 2. [HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis](https://arxiv.org/abs/2010.05646)
